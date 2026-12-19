@@ -44,5 +44,4 @@ SELECT * FROM stock_test;
 
 
 -- Remove the Temp Table
-ROLLBACK;
 DROP TABLE IF EXISTS pg_temp.stock_test;

@@ -98,3 +98,35 @@ ORDER BY total_sold DESC, p.product_id;
 
 
 
+-- Query 7: Total sales amount by product category
+
+SELECT
+    c.category_name,
+    SUM(oi.quantity * oi.sale_price) AS total_sales
+FROM retail.category AS c
+INNER JOIN retail.product AS p
+    ON c.category_id = p.category_id
+INNER JOIN retail.order_item AS oi
+    ON p.product_id = oi.product_id
+INNER JOIN retail.sales_order AS o
+    ON oi.order_id = o.order_id
+WHERE o.order_status = 'Completed'
+GROUP BY c.category_id, c.category_name
+ORDER BY total_sales DESC;
+
+
+-- Query 8: Products sold more than 10 units
+
+SELECT
+    p.product_id,
+    p.product_name,
+    SUM(oi.quantity) AS total_sold
+FROM retail.product AS p
+INNER JOIN retail.order_item AS oi
+    ON p.product_id = oi.product_id
+INNER JOIN retail.sales_order AS o
+    ON oi.order_id = o.order_id
+WHERE o.order_status = 'Completed'
+GROUP BY p.product_id, p.product_name
+HAVING SUM(oi.quantity) > 10
+ORDER BY total_sold DESC, p.product_id;
